@@ -1,0 +1,392 @@
+{
+    "cell": 61,
+    "title": "Integrated Research Findings and Evidence Synthesis",
+    "execution_timestamp": "2026-11-22T08:32:06.641174",
+    "predictive_performance": [
+        {
+            "Model": "XGBoost",
+            "Threshold": 0.7,
+            "Records": 52822,
+            "Accuracy": 0.8537351860967022,
+            "Precision": 0.3166851646318905,
+            "Recall_Sensitivity": 0.5402903429413002,
+            "Specificity": 0.8847282032078887,
+            "F1_Score": 0.3993158140258124,
+            "Balanced_Accuracy": 0.7125092730745944,
+            "MCC": 0.3373834517797563,
+            "ROC_AUC": 0.8380732257657337,
+            "PR_AUC": 0.3499285482380845
+        },
+        {
+            "Model": "Logistic Regression",
+            "Threshold": 0.7,
+            "Records": 52822,
+            "Accuracy": 0.8556472681837113,
+            "Precision": 0.3157084188911704,
+            "Recall_Sensitivity": 0.5175678518830212,
+            "Specificity": 0.8890761197445339,
+            "F1_Score": 0.3921881227580709,
+            "Balanced_Accuracy": 0.7033219858137776,
+            "MCC": 0.3281371062373033,
+            "ROC_AUC": 0.8352205737004301,
+            "PR_AUC": 0.3450858635554364
+        },
+        {
+            "Model": "Random Forest",
+            "Threshold": 0.6,
+            "Records": 52822,
+            "Accuracy": 0.8443640907197758,
+            "Precision": 0.2988865692414753,
+            "Recall_Sensitivity": 0.5421838838628235,
+            "Specificity": 0.874243275291768,
+            "F1_Score": 0.3853457943925233,
+            "Balanced_Accuracy": 0.7082135795772957,
+            "MCC": 0.3224336452123524,
+            "ROC_AUC": 0.8296625392848541,
+            "PR_AUC": 0.3293402053354691
+        }
+    ],
+    "common_threshold_performance": [
+        {
+            "Model": "Logistic Regression",
+            "Threshold": 0.5,
+            "Accuracy": 0.7446897126197418,
+            "Precision": 0.2285021451221787,
+            "Recall": 0.7731958762886598,
+            "Specificity": 0.7418710603507458,
+            "F1_Score": 0.3527548473795354,
+            "Balanced_Accuracy": 0.7575334683197028,
+            "MCC": 0.3202822912636694,
+            "ROC_AUC": 0.8352205737004301,
+            "PR_AUC": 0.3450858635554364
+        },
+        {
+            "Model": "Random Forest",
+            "Threshold": 0.5,
+            "Accuracy": 0.7717049714134262,
+            "Precision": 0.2415817770232031,
+            "Recall": 0.7184935830002104,
+            "Specificity": 0.7769664440699827,
+            "F1_Score": 0.3615861083170099,
+            "Balanced_Accuracy": 0.7477300135350966,
+            "MCC": 0.3202468678891276,
+            "ROC_AUC": 0.8296625392848541,
+            "PR_AUC": 0.3293402053354691
+        },
+        {
+            "Model": "XGBoost",
+            "Threshold": 0.5,
+            "Accuracy": 0.7378365075158078,
+            "Precision": 0.2255416742108757,
+            "Recall": 0.7862402693035977,
+            "Specificity": 0.7330504067070254,
+            "F1_Score": 0.3505299690460557,
+            "Balanced_Accuracy": 0.7596453380053115,
+            "MCC": 0.3202630616991507,
+            "ROC_AUC": 0.8380732257657337,
+            "PR_AUC": 0.3499285482380845
+        }
+    ],
+    "calibration": [
+        {
+            "Model": "Logistic Regression",
+            "Observed_Prevalence": 0.0899814471243042,
+            "Mean_Predicted_Probability": 0.3562817961709941,
+            "Brier_Score": 0.1687107436781389,
+            "Baseline_Brier_Score": 0.0818847862977203,
+            "Brier_Skill_Score": -1.0603429685306014,
+            "Log_Loss": 0.5050094424369377,
+            "ECE_10_Equal_Frequency_Bins": 0.2663003490466897,
+            "Probability_Mean_Gap": 0.26630034904668987,
+            "Brier_Better_Than_Baseline": false
+        },
+        {
+            "Model": "Random Forest",
+            "Observed_Prevalence": 0.0899814471243042,
+            "Mean_Predicted_Probability": 0.3454694740870434,
+            "Brier_Score": 0.1501194407371194,
+            "Baseline_Brier_Score": 0.0818847862977203,
+            "Brier_Skill_Score": -0.8333007573752282,
+            "Log_Loss": 0.460991731004089,
+            "ECE_10_Equal_Frequency_Bins": 0.2554880269627391,
+            "Probability_Mean_Gap": 0.2554880269627392,
+            "Brier_Better_Than_Baseline": false
+        },
+        {
+            "Model": "XGBoost",
+            "Observed_Prevalence": 0.0899814471243042,
+            "Mean_Predicted_Probability": 0.3471707757602333,
+            "Brier_Score": 0.1664991723989868,
+            "Baseline_Brier_Score": 0.0818847862977203,
+            "Brier_Skill_Score": -1.0333346391553349,
+            "Log_Loss": 0.4902821517751016,
+            "ECE_10_Equal_Frequency_Bins": 0.2571893286359291,
+            "Probability_Mean_Gap": 0.25718932863592914,
+            "Brier_Better_Than_Baseline": false
+        }
+    ],
+    "explanation_stability": [
+        {
+            "Model": "Logistic Regression",
+            "SHAP_Background_Rank_Correlation": 0.9413,
+            "LIME_Mean_Rank_Correlation": 0.79583,
+            "SHAP_Global_Robustness_Spearman": 0.96344,
+            "Patient_SHAP_Mean_Spearman": 0.9109,
+            "LIME_Mean_Local_R2": 0.33339
+        },
+        {
+            "Model": "Random Forest",
+            "SHAP_Background_Rank_Correlation": 0.95034,
+            "LIME_Mean_Rank_Correlation": 0.8997,
+            "SHAP_Global_Robustness_Spearman": 0.98597,
+            "Patient_SHAP_Mean_Spearman": 0.89268,
+            "LIME_Mean_Local_R2": 0.5844
+        },
+        {
+            "Model": "XGBoost",
+            "SHAP_Background_Rank_Correlation": 0.93941,
+            "LIME_Mean_Rank_Correlation": 0.79338,
+            "SHAP_Global_Robustness_Spearman": 0.96887,
+            "Patient_SHAP_Mean_Spearman": 0.87968,
+            "LIME_Mean_Local_R2": 0.34453
+        }
+    ],
+    "hybrid_explanation": [
+        {
+            "Model": "Logistic Regression",
+            "SHAP_LIME_Spearman": 0.50135,
+            "Mean_Top5_Overlap": 2.2667,
+            "Mean_Jaccard": 0.30357,
+            "Mean_Consensus_Features": 2.2667,
+            "Mean_Disagreement_Features": 5.4667
+        },
+        {
+            "Model": "Random Forest",
+            "SHAP_LIME_Spearman": 0.6388,
+            "Mean_Top5_Overlap": 2.4667,
+            "Mean_Jaccard": 0.33532,
+            "Mean_Consensus_Features": 2.4667,
+            "Mean_Disagreement_Features": 5.0667
+        },
+        {
+            "Model": "XGBoost",
+            "SHAP_LIME_Spearman": 0.49114,
+            "Mean_Top5_Overlap": 2.2667,
+            "Mean_Jaccard": 0.31468,
+            "Mean_Consensus_Features": 2.2667,
+            "Mean_Disagreement_Features": 5.4667
+        }
+    ],
+    "feature_grouping": [
+        {
+            "Group_ID": "DG01",
+            "Feature_Count": 10,
+            "Features": "_AGEG5YR, HAVARTH4, CHCSCNC1, CHCOCNC1, GENHLTH, PHYSHLTH, _TOTINDA, CHCCOPD3, MENTHLTH, ADDEPEV3",
+            "Internal_Edge_Count": 11,
+            "Maximum_Internal_Association": 0.5989209974876052,
+            "Mean_Internal_Association": 0.3358850067229619
+        },
+        {
+            "Group_ID": "DG02",
+            "Feature_Count": 2,
+            "Features": "_EDUCAG, _INCOMG1",
+            "Internal_Edge_Count": 1,
+            "Maximum_Internal_Association": 0.2587673171677307,
+            "Mean_Internal_Association": 0.2587673171677307
+        },
+        {
+            "Group_ID": "DG03",
+            "Feature_Count": 1,
+            "Features": "ASTHMA3",
+            "Internal_Edge_Count": 0,
+            "Maximum_Internal_Association": NaN,
+            "Mean_Internal_Association": NaN
+        },
+        {
+            "Group_ID": "DG04",
+            "Feature_Count": 1,
+            "Features": "BMI",
+            "Internal_Edge_Count": 0,
+            "Maximum_Internal_Association": NaN,
+            "Mean_Internal_Association": NaN
+        },
+        {
+            "Group_ID": "DG05",
+            "Feature_Count": 1,
+            "Features": "CHCKDNY2",
+            "Internal_Edge_Count": 0,
+            "Maximum_Internal_Association": NaN,
+            "Mean_Internal_Association": NaN
+        },
+        {
+            "Group_ID": "DG06",
+            "Feature_Count": 1,
+            "Features": "CHECKUP1",
+            "Internal_Edge_Count": 0,
+            "Maximum_Internal_Association": NaN,
+            "Mean_Internal_Association": NaN
+        },
+        {
+            "Group_ID": "DG07",
+            "Feature_Count": 1,
+            "Features": "CVDSTRK3",
+            "Internal_Edge_Count": 0,
+            "Maximum_Internal_Association": NaN,
+            "Mean_Internal_Association": NaN
+        },
+        {
+            "Group_ID": "DG08",
+            "Feature_Count": 1,
+            "Features": "DIABETE4",
+            "Internal_Edge_Count": 0,
+            "Maximum_Internal_Association": NaN,
+            "Mean_Internal_Association": NaN
+        },
+        {
+            "Group_ID": "DG09",
+            "Feature_Count": 1,
+            "Features": "MEDCOST1",
+            "Internal_Edge_Count": 0,
+            "Maximum_Internal_Association": NaN,
+            "Mean_Internal_Association": NaN
+        },
+        {
+            "Group_ID": "DG10",
+            "Feature_Count": 1,
+            "Features": "_RACE",
+            "Internal_Edge_Count": 0,
+            "Maximum_Internal_Association": NaN,
+            "Mean_Internal_Association": NaN
+        },
+        {
+            "Group_ID": "DG11",
+            "Feature_Count": 1,
+            "Features": "_RFDRHV9",
+            "Internal_Edge_Count": 0,
+            "Maximum_Internal_Association": NaN,
+            "Mean_Internal_Association": NaN
+        },
+        {
+            "Group_ID": "DG12",
+            "Feature_Count": 1,
+            "Features": "_SEX",
+            "Internal_Edge_Count": 0,
+            "Maximum_Internal_Association": NaN,
+            "Mean_Internal_Association": NaN
+        },
+        {
+            "Group_ID": "DG13",
+            "Feature_Count": 1,
+            "Features": "_SMOKER3",
+            "Internal_Edge_Count": 0,
+            "Maximum_Internal_Association": NaN,
+            "Mean_Internal_Association": NaN
+        }
+    ],
+    "grouped_permutation_stability": [
+        {
+            "Model": "Logistic Regression",
+            "DG01_PR_AUC_Mean": 0.195494,
+            "DG01_PR_AUC_Std": 0.002322,
+            "DG01_ROC_AUC_Mean": 0.22743,
+            "DG01_ROC_AUC_Std": 0.004612,
+            "PR_ROC_Rank_Spearman": 0.97253
+        },
+        {
+            "Model": "Random Forest",
+            "DG01_PR_AUC_Mean": 0.167879,
+            "DG01_PR_AUC_Std": 0.002304,
+            "DG01_ROC_AUC_Mean": 0.180883,
+            "DG01_ROC_AUC_Std": 0.003023,
+            "PR_ROC_Rank_Spearman": 0.94505
+        },
+        {
+            "Model": "XGBoost",
+            "DG01_PR_AUC_Mean": 0.195393,
+            "DG01_PR_AUC_Std": 0.004344,
+            "DG01_ROC_AUC_Mean": 0.213483,
+            "DG01_ROC_AUC_Std": 0.003176,
+            "PR_ROC_Rank_Spearman": 0.95055
+        }
+    ],
+    "agent_workflow": [
+        {
+            "Evaluation_Item": "Total patient explanation workflows",
+            "Result": 30,
+            "Interpretation": "Balanced validation explanation cohort"
+        },
+        {
+            "Evaluation_Item": "Successful workflow executions",
+            "Result": 30,
+            "Interpretation": "All workflows completed"
+        },
+        {
+            "Evaluation_Item": "Failed workflow executions",
+            "Result": 0,
+            "Interpretation": "No execution failures"
+        },
+        {
+            "Evaluation_Item": "Passed with warnings",
+            "Result": 30,
+            "Interpretation": "Low LIME local fidelity warning in all cases"
+        },
+        {
+            "Evaluation_Item": "Mean execution time (seconds)",
+            "Result": 2.1274,
+            "Interpretation": "Mean per-patient workflow execution time"
+        },
+        {
+            "Evaluation_Item": "Mean LIME local R2",
+            "Result": 0.3449145,
+            "Interpretation": "Weak local surrogate fidelity"
+        },
+        {
+            "Evaluation_Item": "Actual-predicted agreement",
+            "Result": "26/30 (86.67%)",
+            "Interpretation": "Descriptive result on balanced cohort only"
+        }
+    ],
+    "findings_and_limitations": [
+        {
+            "Evidence_Dimension": "Predictive Performance",
+            "Main_Finding": "XGBoost achieved the highest test F1-score, balanced accuracy, MCC, ROC-AUC and PR-AUC at validation-selected thresholds.",
+            "Limitation": "Positive-class recall was approximately 52-54%; precision was approximately 30-32%."
+        },
+        {
+            "Evidence_Dimension": "SHAP Stability",
+            "Main_Finding": "SHAP global and patient-level rankings showed relatively high rank stability.",
+            "Limitation": "Stability under the tested perturbations does not prove causal validity or universal robustness."
+        },
+        {
+            "Evidence_Dimension": "LIME Fidelity",
+            "Main_Finding": "Random Forest achieved the highest mean local LIME R2 among the three models.",
+            "Limitation": "Logistic Regression and XGBoost had low mean local R2; their local surrogate explanations require cautious interpretation."
+        },
+        {
+            "Evidence_Dimension": "Hybrid Explanations",
+            "Main_Finding": "The hybrid method exposes consensus and disagreement between SHAP and LIME.",
+            "Limitation": "The baseline equal-weight fusion has not been shown to outperform individual explainers."
+        },
+        {
+            "Evidence_Dimension": "Calibration",
+            "Main_Finding": "Random Forest had the lowest Brier score and log loss among the evaluated models.",
+            "Limitation": "All models had negative Brier Skill Scores relative to the prevalence baseline."
+        },
+        {
+            "Evidence_Dimension": "Correlation-Aware Grouping",
+            "Main_Finding": "Association-based feature groups were constructed and evaluated through grouped permutation.",
+            "Limitation": "Connected components are not necessarily fully correlated clusters; group size affects permutation interpretation."
+        },
+        {
+            "Evidence_Dimension": "Agent Workflow",
+            "Main_Finding": "All 30 explanation workflows executed without execution failure.",
+            "Limitation": "All 30 workflows completed with warnings due to low LIME local fidelity."
+        },
+        {
+            "Evidence_Dimension": "Dataset and Target",
+            "Main_Finding": "The framework models self-reported historical MI/CHD status using BRFSS 2025.",
+            "Limitation": "The cross-sectional target does not represent future-event prediction or clinical diagnosis."
+        }
+    ],
+    "methodological_qualification": "This cell consolidates existing experimental outputs and previously reviewed findings. It does not perform new experiments or independently validate all underlying XAI computations. BRFSS _MICHD represents self-reported historical MI/CHD status and must not be interpreted as future-event prediction or diagnosis."
+}

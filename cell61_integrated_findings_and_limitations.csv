@@ -1,0 +1,9 @@
+Evidence_Dimension,Main_Finding,Limitation
+Predictive Performance,"XGBoost achieved the highest test F1-score, balanced accuracy, MCC, ROC-AUC and PR-AUC at validation-selected thresholds.",Positive-class recall was approximately 52-54%; precision was approximately 30-32%.
+SHAP Stability,SHAP global and patient-level rankings showed relatively high rank stability.,Stability under the tested perturbations does not prove causal validity or universal robustness.
+LIME Fidelity,Random Forest achieved the highest mean local LIME R2 among the three models.,Logistic Regression and XGBoost had low mean local R2; their local surrogate explanations require cautious interpretation.
+Hybrid Explanations,The hybrid method exposes consensus and disagreement between SHAP and LIME.,The baseline equal-weight fusion has not been shown to outperform individual explainers.
+Calibration,Random Forest had the lowest Brier score and log loss among the evaluated models.,All models had negative Brier Skill Scores relative to the prevalence baseline.
+Correlation-Aware Grouping,Association-based feature groups were constructed and evaluated through grouped permutation.,Connected components are not necessarily fully correlated clusters; group size affects permutation interpretation.
+Agent Workflow,All 30 explanation workflows executed without execution failure.,All 30 workflows completed with warnings due to low LIME local fidelity.
+Dataset and Target,The framework models self-reported historical MI/CHD status using BRFSS 2025.,The cross-sectional target does not represent future-event prediction or clinical diagnosis.

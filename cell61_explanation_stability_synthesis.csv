@@ -1,0 +1,4 @@
+Model,SHAP_Background_Rank_Correlation,LIME_Mean_Rank_Correlation,SHAP_Global_Robustness_Spearman,Patient_SHAP_Mean_Spearman,LIME_Mean_Local_R2
+Logistic Regression,0.9413,0.79583,0.96344,0.9109,0.33339
+Random Forest,0.95034,0.8997,0.98597,0.89268,0.5844
+XGBoost,0.93941,0.79338,0.96887,0.87968,0.34453

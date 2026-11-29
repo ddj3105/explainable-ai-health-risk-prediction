@@ -1,0 +1,8 @@
+Evaluation_Item,Result,Interpretation
+Total patient explanation workflows,30,Balanced validation explanation cohort
+Successful workflow executions,30,All workflows completed
+Failed workflow executions,0,No execution failures
+Passed with warnings,30,Low LIME local fidelity warning in all cases
+Mean execution time (seconds),2.1274,Mean per-patient workflow execution time
+Mean LIME local R2,0.3449145,Weak local surrogate fidelity
+Actual-predicted agreement,26/30 (86.67%),Descriptive result on balanced cohort only
