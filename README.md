@@ -1,33 +1,67 @@
 
-# Explainable AI Framework for Health Risk Prediction
+# Agentic Hybrid Explainable AI Framework for Healthcare Prediction
 
 ## Project Overview
 
-This project focuses on developing an Explainable Artificial Intelligence (XAI) framework for healthcare risk prediction using Machine Learning algorithms and explainability techniques.
+This project focuses on the design and development of an Agentic Hybrid Explainable Artificial Intelligence (XAI) framework for healthcare prediction using the CDC Behavioral Risk Factor Surveillance System (BRFSS) 2025 dataset.
 
-The framework combines predictive models with SHAP, LIME, and Counterfactual Explanations to improve the interpretability and transparency of AI-based healthcare predictions.
+The framework combines Machine Learning models, stability-aware explanations, correlation-aware explainability techniques, and intelligent agent-based workflows to improve the reliability, transparency, and interpretability of AI-based healthcare predictions.
 
-## Objectives
+## Research Objectives
 
-- Develop machine learning models for heart disease risk prediction.
-- Compare Logistic Regression, Random Forest, and XGBoost.
-- Apply SHAP for global and local model interpretation.
-- Use LIME to explain individual predictions.
-- Explore counterfactual explanations to understand changes in model predictions.
-- Evaluate predictive performance using standard classification metrics.
+1. Develop and evaluate stability-aware SHAP and LIME explanations for healthcare prediction models.
+2. Develop correlation-aware explainability techniques to generate more realistic and meaningful feature explanations.
 
 ## Dataset
 
-**Dataset:** BRFSS 2025 Dataset
+**Dataset:** CDC Behavioral Risk Factor Surveillance System (BRFSS) 2025
 
-- Records used: 297
-- Clinical attributes: 14
-- Problem type: Binary Classification
-- Target:
-  - 0: No Heart Disease
-  - 1: Heart Disease Present
+**Source:** Centers for Disease Control and Prevention (CDC)
 
-## Technologies Used
+- Domain: Public health and healthcare risk prediction
+- Data type: Structured health survey data
+- Application: Machine Learning-based healthcare prediction
+- Dataset preprocessing and feature selection: Documented in the implementation notebook.
+
+Dataset source:
+https://www.cdc.gov/brfss/
+
+## Machine Learning Models
+
+- Logistic Regression
+- Random Forest
+- XGBoost
+
+## Explainable AI Techniques
+
+### 1. Stability-Aware Explainability
+
+- SHAP
+- LIME
+- Repeated explanation experiments
+- Top-K feature consistency
+- Split-half stability analysis
+- Statistical significance testing
+
+### 2. Correlation-Aware Explainability
+
+- Correlation-aware feature perturbation
+- Local donor pool generation
+- Weighted Ridge-based correlation-aware LIME
+- SHAP Partition Masker
+
+## Agentic AI Architecture
+
+The research explores a hybrid AI architecture combining:
+
+- Intelligent agent-based workflows
+- Deterministic Python-based analytical tools
+- Local Large Language Model integration
+- Explainable AI components
+
+The agent layer is intended to coordinate analytical tasks while Python tools perform reproducible model evaluation and explanation computations.
+
+## Technologies and Tools
 
 - Python
 - NumPy
@@ -36,62 +70,40 @@ The framework combines predictive models with SHAP, LIME, and Counterfactual Exp
 - XGBoost
 - SHAP
 - LIME
-- DiCE
 - Matplotlib
 - Seaborn
 - Google Colab
+- LangGraph (agent orchestration, where implemented)
 
-## Machine Learning Models
+## Evaluation
 
-1. Logistic Regression
-2. Random Forest
-3. XGBoost
+The framework investigates:
 
-## Explainable AI Techniques
+- Predictive model performance
+- Explanation stability
+- Feature importance consistency
+- Correlation-aware explanation quality
+- Statistical significance of explanation differences
 
-**SHAP:** Explains feature contributions to model predictions.
+Numerical evaluation results will be documented after final validation.
 
-**LIME:** Provides local explanations for individual predictions.
+## Project Implementation
 
-**Counterfactual Explanations:** Explores how changes in input features may change a model prediction.
+The primary implementation is developed using Python in Google Colab.
 
-## Reported Model Performance
-
-| Metric | Result |
-|---|---:|
-| Accuracy | 85% |
-| Precision | 88% |
-| Recall | 78.57% |
-| F1-score | 83.02% |
-| ROC-AUC | 92.08% |
-
-*These are reported project results. Refer to the actual evaluation notebook for model-specific results and reproducibility.*
-
-## Project Structure
-
-```text
-explainable-ai-health-risk-prediction/
-│
-├── README.md
-├── LICENSE
-├── .gitignore
-├── notebooks/
-├── src/
-├── data/
-├── results/
-└── images/
-```
+The notebook includes dataset preprocessing, machine learning model development, explanation generation, stability analysis, and correlation-aware explainability experiments.
 
 ## Applications
 
 - Healthcare risk prediction research
-- Explainable Machine Learning
-- AI model transparency
-- Decision-support research
+- Explainable Artificial Intelligence
+- Trustworthy Machine Learning
+- Stability analysis of AI explanations
+- Intelligent healthcare decision-support research
 
 ## Disclaimer
 
-This project is intended for academic and research purposes only. It is not a clinically validated diagnostic system and should not be used for medical decision-making.
+This project is intended for academic and research purposes only. It is not a clinically validated diagnostic system and must not be used as a substitute for professional medical advice.
 
 ## Author
 
