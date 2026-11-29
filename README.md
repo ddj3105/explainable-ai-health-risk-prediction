@@ -50,16 +50,23 @@ https://www.cdc.gov/brfss/
 - Weighted Ridge-based correlation-aware LIME
 - SHAP Partition Masker
 
+
 ## Agentic AI Architecture
 
-The research explores a hybrid AI architecture combining:
+The framework implements a five-agent workflow using LangGraph and deterministic Python-based tools.
 
-- Intelligent agent-based workflows
-- Deterministic Python-based analytical tools
-- Local Large Language Model integration
-- Explainable AI components
+The five agents are:
 
-The agent layer is intended to coordinate analytical tasks while Python tools perform reproducible model evaluation and explanation computations.
+1. Orchestrator Agent
+2. Prediction Agent
+3. Explanation Agent
+4. Validation Agent
+5. Reporting Agent
+
+The workflow coordinates machine learning predictions, SHAP and LIME explanations, hybrid explanation generation, validation, and reporting.
+
+The current implementation uses deterministic Python functions for analytical execution. LLM integration is not yet implemented.
+
 
 ## Technologies and Tools
 
