@@ -6,6 +6,10 @@ xgboost
 shap
 lime
 langgraph
+langchain-core
 matplotlib
 seaborn
+pyreadstat
 joblib
+statsmodels
+streamlit
