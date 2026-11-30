@@ -250,6 +250,21 @@ This project is an academic research implementation. It is not a clinically vali
 
 **Author:** Digambar Dhananjay Jadhav
 
+## System Architecture
+
+The proposed framework uses a five-agent LangGraph workflow to integrate machine learning prediction, hybrid explainability, validation and automated reporting.
+
+**Architecture Diagram:** [View Five-Agent System Architecture](docs/architecture.md)
+
+### Workflow Components
+1. Orchestrator Agent
+2. Prediction Agent
+3. Explanation Agent
+4. Validation Agent
+5. Reporting Agent
+
+The framework integrates SHAP and LIME explanations using normalized feature-attribution fusion while retaining consensus and disagreement information.
+
 **GitHub:** [ddj3105](https://github.com/ddj3105)
 
 **LinkedIn:** [Digambar Jadhav](https://www.linkedin.com/in/digambar-jadhav-2085b23a2/)
