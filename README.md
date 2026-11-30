@@ -1,138 +1,53 @@
+# Agentic Hybrid Explainable AI Framework for Healthcare Risk Prediction
 
-# Agentic Hybrid Explainable AI Framework for Healthcare Prediction
+An academic research implementation combining machine learning, SHAP, LIME, correlation-aware explainability, and a multi-agent workflow for healthcare risk prediction using the **CDC Behavioral Risk Factor Surveillance System (BRFSS) 2025** dataset.
 
-## Project Overview
+## 1. Project Overview
 
-This project focuses on the design and development of an Agentic Hybrid Explainable Artificial Intelligence (XAI) framework for healthcare prediction using the CDC Behavioral Risk Factor Surveillance System (BRFSS) 2025 dataset.
+Machine learning models can generate healthcare risk predictions, but understanding why a model produces a particular prediction is equally important.
 
-The framework combines Machine Learning models, stability-aware explanations, correlation-aware explainability techniques, and intelligent agent-based workflows to improve the reliability, transparency, and interpretability of AI-based healthcare predictions.
+This project investigates an Agentic Hybrid Explainable AI (XAI) framework that integrates:
 
-## Research Objectives
+- Predictive machine learning models.
+- SHAP and LIME feature-attribution explanations.
+- Explanation stability analysis.
+- Correlation-aware explainability.
+- Hybrid SHAP–LIME agreement and disagreement analysis.
+- A five-agent workflow for prediction, explanation, validation, and reporting.
+
+The objective is to examine the consistency, interpretability, and limitations of model explanations rather than to claim clinical reliability.
+
+## 2. Research Objectives
 
 1. Develop and evaluate stability-aware SHAP and LIME explanations for healthcare prediction models.
-2. Develop correlation-aware explainability techniques to generate more realistic and meaningful feature explanations.
+2. Investigate correlation-aware explainability techniques and hybrid explanation analysis to improve the interpretation of feature contributions.
+3. Implement a multi-agent workflow to coordinate prediction, explanation generation, validation, and reporting.
 
-## Dataset
+## 3. Dataset
 
-**Dataset:** CDC Behavioral Risk Factor Surveillance System (BRFSS) 2025
+| Attribute | Description |
+|---|---|
+| Dataset | CDC Behavioral Risk Factor Surveillance System (BRFSS) 2025 |
+| Source | Centers for Disease Control and Prevention |
+| Domain | Public health and healthcare risk prediction |
+| Data type | Structured health survey data |
+| Application | Machine learning-based healthcare risk prediction |
 
-**Source:** Centers for Disease Control and Prevention (CDC)
+**Dataset source:** https://www.cdc.gov/brfss/
 
-- Domain: Public health and healthcare risk prediction
-- Data type: Structured health survey data
-- Application: Machine Learning-based healthcare prediction
-- Dataset preprocessing and feature selection: Documented in the implementation notebook.
+Dataset preprocessing, feature selection, and experimental preparation are documented in the research notebook.
 
-Dataset source:
-https://www.cdc.gov/brfss/
+The raw dataset is not included in this repository. Refer to the official CDC source for dataset access.
 
-## Machine Learning Models
+## 4. Machine Learning Models
 
-- Logistic Regression
-- Random Forest
-- XGBoost
-
-## Explainable AI Techniques
-
-### 1. Stability-Aware Explainability
-
-- SHAP
-- LIME
-- Repeated explanation experiments
-- Top-K feature consistency
-- Split-half stability analysis
-- Statistical significance testing
-
-### 2. Correlation-Aware Explainability
-
-- Correlation-aware feature perturbation
-- Local donor pool generation
-- Weighted Ridge-based correlation-aware LIME
-- SHAP Partition Masker
-
-
-## Agentic AI Architecture
-
-The framework implements a five-agent workflow using LangGraph and deterministic Python-based tools.
-
-The five agents are:
-
-1. Orchestrator Agent
-2. Prediction Agent
-3. Explanation Agent
-4. Validation Agent
-5. Reporting Agent
-
-The workflow coordinates machine learning predictions, SHAP and LIME explanations, hybrid explanation generation, validation, and reporting.
-
-The current implementation uses deterministic Python functions for analytical execution. LLM integration is not yet implemented.
-
-
-## Technologies and Tools
-
-- Python
-- NumPy
-- Pandas
-- Scikit-learn
-- XGBoost
-- SHAP
-- LIME
-- Matplotlib
-- Seaborn
-- Google Colab
-- LangGraph (agent orchestration, where implemented)
-
-## Evaluation
-
-The framework investigates:
-
-- Predictive model performance
-- Explanation stability
-- Feature importance consistency
-- Correlation-aware explanation quality
-- Statistical significance of explanation differences
-
-Numerical evaluation results will be documented after final validation.
-
-## Project Implementation
-
-The primary implementation is developed using Python in Google Colab.
-
-The notebook includes dataset preprocessing, machine learning model development, explanation generation, stability analysis, and correlation-aware explainability experiments.
-
-## Applications
-
-- Healthcare risk prediction research
-- Explainable Artificial Intelligence
-- Trustworthy Machine Learning
-- Stability analysis of AI explanations
-- Intelligent healthcare decision-support research
-
-## Disclaimer
-
-This project is intended for academic and research purposes only. It is not a clinically validated diagnostic system and must not be used as a substitute for professional medical advice.
-
-## Author
-
-**Digambar Dhananjay Jadhav**
-
-M.Tech – Computer Science and Engineering
-
-GitHub: https://github.com/ddj3105
-
----
-
-# Experimental Results and Visualizations
-
-This section presents the experimental findings of the Agentic Hybrid Explainable AI Framework evaluated using the CDC Behavioral Risk Factor Surveillance System (BRFSS) 2025 dataset.
-
-## 1. Predictive Model Performance
-
-Three machine learning models were evaluated:
+Three predictive models are evaluated:
 
 - Logistic Regression
 - Random Forest
 - XGBoost
+
+### Predictive performance
 
 | Metric | Logistic Regression | Random Forest | XGBoost |
 |---|---:|---:|---:|
@@ -144,11 +59,59 @@ Three machine learning models were evaluated:
 
 Classification thresholds were selected separately for each model.
 
-![Model Performance](results/figures/BRFSS_2025_Model_Performance_Selected_Thresholds.png)
+**Observation:** XGBoost achieved the highest F1-score and ROC-AUC among the three evaluated models. However, precision remains relatively low across all models, which is an important limitation when interpreting positive healthcare risk predictions.
 
-## 2. SHAP and LIME Explanation Stability
+## 5. Explainable AI Methodology
 
-The framework evaluates explanation consistency using SHAP and LIME.
+### 5.1 SHAP
+
+SHAP is used to investigate feature contributions to model predictions.
+
+The implementation includes:
+
+- SHAP feature attribution.
+- Background-data sensitivity analysis.
+- Patient-level explanation stability.
+- Feature-ranking consistency.
+- Correlation-aware SHAP analysis using a Partition Masker.
+
+### 5.2 LIME
+
+LIME is used to generate local surrogate explanations.
+
+The implementation investigates:
+
+- Local feature contributions.
+- Repeated explanation experiments.
+- Top-K feature consistency.
+- Split-half stability analysis.
+- Local surrogate fidelity.
+
+### 5.3 Correlation-aware explainability
+
+The framework investigates feature dependencies using:
+
+- Correlation-aware feature perturbation.
+- Local donor pool generation.
+- Weighted Ridge-based correlation-aware LIME.
+- Correlation-aware feature grouping.
+- Grouped permutation analysis.
+
+The feature grouping analysis identified 13 dependency groups containing 23 selected features.
+
+### 5.4 Hybrid SHAP–LIME analysis
+
+The hybrid explanation module examines agreement and disagreement between SHAP and LIME through:
+
+- Feature attribution comparison.
+- Spearman rank correlation.
+- Top-5 feature overlap.
+- Jaccard similarity.
+- Consensus and disagreement feature analysis.
+
+## 6. Explanation Stability Results
+
+The following values are from the reported model-level explanation stability evaluation.
 
 | Evaluation Measure | Logistic Regression | Random Forest | XGBoost |
 |---|---:|---:|---:|
@@ -158,122 +121,183 @@ The framework evaluates explanation consistency using SHAP and LIME.
 | Patient-level SHAP Stability | 0.9109 | 0.8927 | 0.8797 |
 | LIME Local R² | 0.3334 | 0.5844 | 0.3445 |
 
-![SHAP LIME Stability](results/figures/BRFSS_2025_SHAP_LIME_Stability.png)
+Random Forest demonstrated stronger results across most reported stability measures, while Logistic Regression achieved the highest patient-level SHAP stability.
 
-Random Forest demonstrated the strongest results across most reported stability measures, while Logistic Regression achieved the highest patient-level SHAP stability.
+These metrics describe the reported experiments and should not be interpreted as proof of clinical validity.
 
-## 3. Hybrid SHAP-LIME Explanation Analysis
-
-The hybrid explanation module examines the agreement and disagreement between SHAP and LIME.
+## 7. Hybrid SHAP–LIME Results
 
 | Metric | Logistic Regression | Random Forest | XGBoost |
 |---|---:|---:|---:|
-| SHAP-LIME Spearman Correlation | 0.5014 | 0.6388 | 0.4911 |
+| SHAP–LIME Spearman Correlation | 0.5014 | 0.6388 | 0.4911 |
 | Mean Top-5 Feature Overlap | 2.2667 | 2.4667 | 2.2667 |
 | Mean Jaccard Similarity | 0.3036 | 0.3353 | 0.3147 |
 | Mean Consensus Features | 2.2667 | 2.4667 | 2.2667 |
 | Mean Disagreement Features | 5.4667 | 5.0667 | 5.4667 |
 
-![Hybrid Agreement](results/figures/BRFSS_2025_Hybrid_XAI_Agreement.png)
+Random Forest showed the highest SHAP–LIME agreement among the evaluated models. Nevertheless, the results indicate partial rather than complete agreement between explanation methods.
 
-![Feature Overlap](results/figures/BRFSS_2025_Hybrid_XAI_Feature_Overlap.png)
+## 8. Agentic AI Architecture
 
-Random Forest demonstrated the highest agreement between SHAP and LIME among the evaluated models. However, the results indicate partial rather than complete agreement.
+The framework implements a five-agent workflow using LangGraph and deterministic Python-based analytical tools.
 
-## 4. Correlation-Aware Feature Analysis
+The five agents are:
 
-The feature grouping analysis identified 13 dependency groups containing 23 selected features.
+1. **Orchestrator Agent** – Coordinates the execution workflow.
+2. **Prediction Agent** – Performs model-based prediction.
+3. **Explanation Agent** – Generates and integrates explanations.
+4. **Validation Agent** – Checks the generated results and validation conditions.
+5. **Reporting Agent** – Organizes the outputs and reporting information.
 
-![Feature Groups](results/figures/BRFSS_2025_Correlation_Group_Feature_Counts.png)
+The workflow coordinates prediction, SHAP and LIME explanation generation, hybrid explanation analysis, validation, and reporting.
 
-![Feature Association](results/figures/BRFSS_2025_Correlation_Group_Association.png)
+The current documented implementation uses deterministic Python functions for analytical execution. LLM integration is not yet implemented.
 
-Grouped permutation analysis was also performed for DG01.
+## 9. Final Agent Workflow Audit
 
-![Grouped Permutation](results/figures/BRFSS_2025_Grouped_Permutation_DG01.png)
+The final integrated audit was generated by Cell 62 of the research notebook.
 
-![Ranking Consistency](results/figures/BRFSS_2025_Grouped_Permutation_Rank_Consistency.png)
-
-The analysis examines feature dependencies and the consistency of PR-AUC and ROC-AUC rankings under the evaluated grouped perturbations.
-
-## 5. Agentic Workflow Evaluation
-
-The hybrid multi-agent workflow was evaluated using a 30-patient explanation cohort.
+### Workflow evaluation
 
 | Evaluation Metric | Result |
 |---|---:|
-| Total Workflows | 30 |
-| Successful Executions | 30 |
-| Failed Executions | 0 |
-| Workflows with Warnings | 30 |
-| Mean Execution Time | 2.1274 seconds |
-| Mean LIME Local R² | 0.3449 |
-| Actual-Predicted Agreement | 86.67% (26/30) |
+| Patient records evaluated | 30 |
+| Successful executions | 30 |
+| Failed executions | 0 |
+| Workflows with validation warnings | 30 |
+| Mean execution time | 2.1274 seconds |
+| Mean LIME local R² | 0.3449 |
+| Median LIME local R² | 0.3386 |
+| Actual-predicted agreement | 26/30 (86.67%) |
 
-![Agent Workflow Outcomes](results/figures/BRFSS_2025_Agent_Workflow_Outcomes.png)
+**Important explanation-quality finding:** All 30 patient-level LIME R² values in this workflow audit were below 0.50. Although all workflows executed successfully, all 30 validation results contained warnings. This indicates that successful execution should not be confused with satisfactory local explanation fidelity.
 
-![Agent Explanation Fidelity](results/figures/BRFSS_2025_Agent_LIME_Fidelity_Agreement.png)
+### Cell 62 evidence consistency audit
 
-All workflows completed successfully, but all received LIME local-fidelity warnings. This highlights the need for further improvement in explanation quality.
+| Audit Category | Verified Checks |
+|---|---:|
+| Numerical evidence | 15 |
+| Hybrid evidence | 3 |
+| Classwise reconciliation | 12 |
+| CSV/JSON reconciliation | 3 |
+| Historical Cell 45 checks | 6 |
+| **Total verified checks** | **39** |
 
-## 6. Key Research Findings
+- Mismatches: 0
+- Unverified checks: 0
 
-1. XGBoost achieved the highest F1-score and ROC-AUC among the evaluated models at their selected thresholds.
-2. SHAP explanations demonstrated relatively high feature-ranking stability.
-3. Random Forest achieved comparatively stronger LIME local fidelity.
-4. SHAP and LIME exhibited partial agreement, highlighting the importance of hybrid explanation analysis.
-5. Correlation-aware feature grouping provides an additional perspective for examining feature dependencies.
-6. The agent workflow demonstrated successful execution, but explanation fidelity remains a limitation.
+The audit verifies consistency across saved experimental evidence. It does not independently establish clinical utility, causal relationships, external validity, or explanation faithfulness. No model training or explanation experiments were rerun during this audit.
 
-## 7. Research Limitations
+Detailed audit reports are available in [`results/final_audit/`](results/final_audit/).
 
-- Low precision across the evaluated predictive models.
-- Weak LIME local surrogate fidelity for the evaluated models.
-- Partial agreement between SHAP and LIME explanations.
-- Limited workflow evaluation cohort of 30 cases.
-- Grouped permutation results reported for DG01 in the consolidated results.
+## 10. Key Research Findings
 
-These findings require further investigation and independent validation before considering clinical applications.
+1. XGBoost achieved the highest F1-score and ROC-AUC in the reported predictive model comparison.
+2. SHAP demonstrated relatively high feature-ranking stability.
+3. Random Forest achieved comparatively stronger results across several reported explanation-stability measures.
+4. SHAP and LIME showed partial agreement, supporting the need to examine both consensus and disagreement.
+5. Correlation-aware feature grouping provides an additional perspective for investigating feature dependencies.
+6. All 30 agent workflows completed successfully, but all generated validation warnings.
+7. The low LIME local R² values in the 30-case workflow audit highlight an important limitation in local surrogate fidelity.
 
-## 8. Project Resources
+## 11. Research Limitations
 
-- [Research Notebook](Agentic_Hybrid_XAI_Framework.ipynb)
-- [Experimental Results](results/)
-- [Results Documentation](results/README.md)
-- [Project Requirements](requirements.txt)
+The current implementation has the following limitations:
 
-## Disclaimer
+- Relatively low precision across the evaluated predictive models.
+- Weak LIME local surrogate fidelity in the 30-case workflow audit.
+- Partial agreement between SHAP and LIME.
+- Limited agent workflow evaluation cohort of 30 records.
+- Further investigation is required to establish explanation robustness and reliability.
+- The consistency audit does not constitute independent experimental replication or clinical validation.
+- LLM integration is not yet implemented in the documented agent workflow.
 
-This project is an academic research implementation. It is not a clinically validated diagnostic system and should not be used as a substitute for professional medical advice.
+Further experiments, independent validation, and evaluation on additional cohorts are required before considering clinical applications.
+
+## 12. Repository Structure
+
+```text
+explainable-ai-health-risk-prediction/
+│
+├── Agentic_Hybrid_XAI_Framework.ipynb
+├── README.md
+├── requirements.txt
+├── installation.md
+├── LICENSE
+│
+├── docs/
+│   └── architecture.md
+│
+└── results/
+    ├── figures/
+    └── final_audit/
+        ├── README.md
+        ├── cell62_final_integrated_audit.json
+        ├── cell62_final_integrated_audit.txt
+        ├── cell62_final_agent_summary.csv
+        ├── cell62_final_classwise_reconciliation.csv
+        ├── cell62_final_hybrid_verification.csv
+        ├── cell62_final_numerical_verification.csv
+        ├── cell62_final_csv_json_audit.csv
+        ├── cell62_final_csv_json_field_comparison.csv
+        ├── cell62_final_historical_cell45_checks.csv
+        └── cell62_final_limitations_register.csv
+```
+
+## 13. Technologies and Tools
+
+- Python
+- NumPy
+- Pandas
+- Scikit-learn
+- XGBoost
+- SHAP
+- LIME
+- Matplotlib
+- Seaborn
+- LangGraph
+- Google Colab
+
+## 14. Installation and Execution
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/ddj3105/explainable-ai-health-risk-prediction.git
+```
+
+2. Navigate to the project directory:
+
+```bash
+cd explainable-ai-health-risk-prediction
+```
+
+3. Install the dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+4. Open `Agentic_Hybrid_XAI_Framework.ipynb` in Google Colab or a compatible Jupyter environment.
+
+5. Configure the dataset path and required execution environment according to the notebook and installation documentation.
+
+6. Execute the notebook cells in the documented order.
+
+Refer to [`docs/architecture.md`](docs/architecture.md) for the system architecture and [`docs/installation.md`](docs/installation.md) for additional setup guidance.
+
+## 15. Research Disclaimer
+
+This project is an academic research implementation intended for experimentation and educational purposes. It is not a clinically validated diagnostic system and must not be used as a substitute for professional medical advice or clinical decision-making.
+
+## Author
+
+**Digambar Dhananjay Jadhav**
+
+M.Tech – Computer Science and Engineering
+
+GitHub: https://github.com/ddj3105
 
 ---
 
-**Author:** Digambar Dhananjay Jadhav
-
-## System Architecture
-
-The proposed framework uses a five-agent LangGraph workflow to integrate machine learning prediction, hybrid explainability, validation and automated reporting.
-
-**Architecture Diagram:** [View Five-Agent System Architecture](docs/architecture.md)
-
-### Workflow Components
-1. Orchestrator Agent
-2. Prediction Agent
-3. Explanation Agent
-4. Validation Agent
-5. Reporting Agent
-
-The framework integrates SHAP and LIME explanations using normalized feature-attribution fusion while retaining consensus and disagreement information.
-
-**GitHub:** [ddj3105](https://github.com/ddj3105)
-
-**LinkedIn:** [Digambar Jadhav](https://www.linkedin.com/in/digambar-jadhav-2085b23a2/)
-
-LinkedIn: https://www.linkedin.com/in/digambar-jadhav-2085b23a2
-
-
-## Documentation
-
-- [System Architecture](docs/architecture.md)
-- [Installation and Execution Guide](docs/installation.md)
-- [Experimental Results](results/README.md)
+*This repository documents an ongoing research implementation. Results and conclusions should be interpreted in the context of the stated experimental scope and limitations.*
