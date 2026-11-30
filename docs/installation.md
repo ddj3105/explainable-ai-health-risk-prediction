@@ -2,79 +2,144 @@
 
 ## Agentic Hybrid Explainable AI Framework for Healthcare Prediction
 
-This guide explains how to access the project, configure dependencies and execute the experimental notebook.
+This project implements a hybrid Explainable Artificial Intelligence (XAI) framework using the CDC Behavioral Risk Factor Surveillance System (BRFSS) 2025 dataset.
 
-## 1. Project Requirements
+The implementation is developed for Google Colab with Google Drive integration.
 
-- Python 3.10 or compatible environment supported by the project dependencies
-- Google Colab or Jupyter Notebook
-- Internet connection for downloading dependencies and datasets
-- Google Drive (if required for dataset and output storage)
+## 1. System Requirements
 
-## 2. Clone the Repository
+- Google account
+- Google Colab
+- Google Drive
+- Internet connection
+- BRFSS 2025 SAS XPORT dataset (`LLCP2025.XPT`)
 
-Open a terminal and execute:
+## 2. Dataset Preparation
 
-```bash
-git clone https://github.com/ddj3105/explainable-ai-health-risk-prediction.git
+The notebook expects the following Google Drive directory structure:
 
-cd explainable-ai-health-risk-prediction
+```text
+MyDrive/
+└── MTech_XAI_BRFSS_2025_XAI_RESEARCH_AI_AGENT/
+    ├── Dataset/
+    │   └── LLCP2025.XPT
+    ├── Cache/
+    ├── Models/
+    ├── Results/
+    ├── Figures/
+    ├── Agent_Logs/
+    ├── Experiments/
+    └── Streamlit_App/
 ```
 
-## 3. Install Dependencies
+Obtain the BRFSS 2025 dataset from the CDC source and place the SAS XPORT file in the `Dataset` directory.
 
-Install the project dependencies:
+**Expected dataset filename:**
 
-```bash
-pip install -r requirements.txt
-```
+`LLCP2025.XPT`
 
-For Google Colab, upload the notebook or open it directly from the repository.
+The notebook uses `_MICHD` as its target variable.
 
-## 4. Execute the Notebook
+## 3. Open the Google Colab Notebook
 
-Open:
+Open the project notebook:
 
 `Agentic_Hybrid_XAI_Framework.ipynb`
 
-Execute the notebook cells sequentially.
+Upload it to Google Colab or open it from your Google Drive.
 
-The notebook implements:
+## 4. Mount Google Drive
 
-1. Dataset loading and preprocessing
-2. Machine learning model development
-3. Predictive performance evaluation
-4. SHAP-based explanations
-5. LIME-based explanations
-6. Hybrid explanation generation
-7. Explanation stability analysis
-8. Correlation-aware feature analysis
-9. Multi-agent workflow evaluation
-10. Integrated research findings
+The first notebook cell mounts Google Drive:
 
-## 5. Experimental Results
+```python
+from google.colab import drive
 
-The consolidated experimental outputs are available in:
+drive.mount("/content/drive")
+```
 
-`results/`
+Authorize access to your Google Drive when prompted.
 
-The research visualizations are available in:
+## 5. Configure the Project Directory
 
-`results/figures/`
+The notebook uses this project root:
 
-Refer to `results/README.md` for descriptions of the experimental output files.
+```python
+PROJECT_ROOT = (
+    "/content/drive/MyDrive/"
+    "MTech_XAI_BRFSS_2025_XAI_RESEARCH_AI_AGENT"
+)
+```
 
-## 6. Reproducibility Notes
+The notebook automatically creates the required output directories.
 
-- Use the same dataset version and preprocessing configuration as the research implementation.
-- Execute notebook cells in their intended order.
-- Verify the required input dataset paths before execution.
-- Check generated outputs against the committed experimental results.
-- Review warnings and model evaluation metrics before interpreting explanations.
+## 6. Install Dependencies
 
-## 7. Research Disclaimer
+The notebook installs the following packages in its dependency installation cell:
 
-This is an academic research implementation and is not a clinically validated diagnostic system.
+```bash
+pip install pandas numpy scipy scikit-learn \
+xgboost shap lime langgraph langchain-core \
+matplotlib seaborn pyreadstat joblib \
+statsmodels streamlit
+```
+
+Alternatively, the dependencies are listed in:
+
+`requirements.txt`
+
+## 7. Execute the Notebook
+
+Execute the notebook cells sequentially, starting from Cell 1.
+
+The implementation covers:
+
+1. Google Drive configuration and dataset verification.
+2. BRFSS data loading and preprocessing.
+3. Binary target creation and leakage control.
+4. Feature preparation and missing-value handling.
+5. Logistic Regression, Random Forest and XGBoost.
+6. Predictive performance evaluation.
+7. SHAP explanation generation and stability analysis.
+8. LIME explanation generation and stability analysis.
+9. Hybrid SHAP-LIME explanation fusion.
+10. Explanation fidelity and robustness validation.
+11. Five-agent LangGraph workflow.
+12. Correlation-aware feature grouping.
+13. Grouped permutation stability analysis.
+14. Integrated research findings and consistency audits.
+
+## 8. Experimental Results
+
+The notebook saves experimental outputs under:
+
+`Results/`
+
+Additional directories include:
+
+- `Models/` – model-related outputs
+- `Cache/` – cached experimental data
+- `Figures/` – generated visualizations
+- `Agent_Logs/` – agent workflow logs
+- `Experiments/` – experimental outputs
+- `Streamlit_App/` – application-related directory
+
+The consolidated research results are available in the GitHub repository:
+
+[View Experimental Results](../results/README.md)
+
+## 9. Reproducibility Notes
+
+- Use the BRFSS 2025 dataset expected by the notebook.
+- Maintain the specified Google Drive directory structure.
+- Execute the notebook cells in their intended sequence.
+- Ensure all dependencies install successfully.
+- Review generated outputs and validation warnings.
+- The committed experimental results are provided for reference.
+
+## 10. Research Disclaimer
+
+This framework is an academic research implementation. It is not a clinically validated diagnostic system and should not be used as a substitute for professional medical advice.
 
 ## Author
 
