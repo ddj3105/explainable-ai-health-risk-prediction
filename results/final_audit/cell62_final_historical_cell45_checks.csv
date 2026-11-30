@@ -1,0 +1,7 @@
+Finding,Expected_Value,Observed_Value,Tolerance,Status
+Patient records,30.0,30.0,0.0,VERIFIED
+Execution successful,30.0,30.0,0.0,VERIFIED
+Execution failures,0.0,0.0,0.0,VERIFIED
+Mean LIME R2,0.344915,0.34491449842900074,0.0001,VERIFIED
+Mean execution time,2.1274,2.127376587200039,0.001,VERIFIED
+Actual-predicted agreement,0.866667,0.8666666666666667,0.0001,VERIFIED

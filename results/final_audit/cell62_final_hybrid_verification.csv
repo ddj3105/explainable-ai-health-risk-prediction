@@ -1,0 +1,4 @@
+Model,Consensus_Column,Disagreement_Column,Expected_Consensus,Observed_Consensus,Expected_Disagreement,Observed_Disagreement,Status,Details
+Logistic Regression,Mean_Consensus_Features,Mean_Disagreement_Features,2.2667,2.2666666666666666,5.4667,5.466666666666667,VERIFIED,Source: /content/drive/MyDrive/MTech_XAI_BRFSS_2025_XAI_RESEARCH_AI_AGENT/Results/cell36_hybrid_model_summary.csv
+Random Forest,Mean_Consensus_Features,Mean_Disagreement_Features,2.4667,2.466666666666667,5.0667,5.066666666666666,VERIFIED,Source: /content/drive/MyDrive/MTech_XAI_BRFSS_2025_XAI_RESEARCH_AI_AGENT/Results/cell36_hybrid_model_summary.csv
+XGBoost,Mean_Consensus_Features,Mean_Disagreement_Features,2.2667,2.2666666666666666,5.4667,5.466666666666667,VERIFIED,Source: /content/drive/MyDrive/MTech_XAI_BRFSS_2025_XAI_RESEARCH_AI_AGENT/Results/cell36_hybrid_model_summary.csv

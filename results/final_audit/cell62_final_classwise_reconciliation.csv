@@ -1,0 +1,13 @@
+Metric,Saved_Value,Recalculated_Value,Status,Details
+Class 0.0 - Patient_Count,15.0,15.0,VERIFIED,Source column: patient_count
+Class 0.0 - Mean_LIME_R2,0.3195095438457769,0.31950954384577684,VERIFIED,Source column: mean_lime_r2
+Class 0.0 - Median_LIME_R2,0.3034646899555381,0.3034646899555381,VERIFIED,Source column: median_lime_r2
+Class 0.0 - Mean_Consensus_Count,2.533333333333333,2.533333333333333,VERIFIED,Source column: mean_consensus_count
+Class 0.0 - Mean_Disagreement_Count,4.933333333333334,4.933333333333334,VERIFIED,Source column: mean_disagreement_count
+Class 0.0 - Mean_Execution_Time,2.127456021200002,2.127456021200002,VERIFIED,Source column: mean_execution_time
+Class 1.0 - Patient_Count,15.0,15.0,VERIFIED,Source column: patient_count
+Class 1.0 - Mean_LIME_R2,0.3703194530122244,0.3703194530122244,VERIFIED,Source column: mean_lime_r2
+Class 1.0 - Median_LIME_R2,0.3881024495388884,0.3881024495388884,VERIFIED,Source column: median_lime_r2
+Class 1.0 - Mean_Consensus_Count,2.7333333333333334,2.7333333333333334,VERIFIED,Source column: mean_consensus_count
+Class 1.0 - Mean_Disagreement_Count,4.533333333333333,4.533333333333333,VERIFIED,Source column: mean_disagreement_count
+Class 1.0 - Mean_Execution_Time,2.127297153200076,2.127297153200076,VERIFIED,Source column: mean_execution_time

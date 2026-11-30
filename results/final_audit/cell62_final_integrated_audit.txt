@@ -1,0 +1,106 @@
+CELL 62 — FINAL INTEGRATED RESEARCH AUDIT
+=====================================================================================
+Generated: 2026-11-30T05:45:27
+
+AUDIT SUMMARY
+-------------------------------------------------------------------------------------
+{
+    "Numerical_Evidence": {
+        "VERIFIED": 15,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+    },
+    "Hybrid_Evidence": {
+        "VERIFIED": 3,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+    },
+    "Classwise_Reconciliation": {
+        "VERIFIED": 12,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+    },
+    "CSV_JSON_Reconciliation": {
+        "VERIFIED": 3,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+    },
+    "Historical_Cell45_Checks": {
+        "VERIFIED": 6,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+    },
+    "Agent_Workflow": {
+        "Total_Patient_Records": 30,
+        "Execution_Success_Count": 30,
+        "Execution_Failure_Count": 0,
+        "All_Agents_Completed_Count": 30,
+        "Validation_Passed_With_Warnings": 30,
+        "Validation_Passed_Without_Warnings": 0,
+        "Validation_Failed_Count": 0,
+        "Total_Warning_Count": 30,
+        "Unique_Original_Index_Count": 30,
+        "Unique_Request_ID_Count": 30,
+        "Mean_LIME_R2": 0.34491449842900074,
+        "Median_LIME_R2": 0.33859020061516715,
+        "Minimum_LIME_R2": 0.2570164493651599,
+        "Maximum_LIME_R2": 0.4550967462231554,
+        "LIME_R2_Below_0_50_Count": 30,
+        "Mean_Execution_Time_Seconds": 2.127376587200039,
+        "Actual_Predicted_Agreement_Count": 26,
+        "Actual_Predicted_Agreement_Rate": 0.8666666666666667
+    },
+    "CSV_Inventory": {
+        "Total": 156,
+        "Readable": 156,
+        "Unreadable_Or_Empty": 0
+    }
+}
+
+SCIENTIFIC LIMITATIONS
+-------------------------------------------------------------------------------------
+
+L01: Cross-sectional self-reported dataset
+Implication: The model identifies reported history of MI or CHD. It is not a future-event prediction model or a diagnosis.
+
+L02: Moderate positive-class recall
+Implication: Previously observed test recall at selected thresholds was approximately 0.52–0.54.
+
+L03: Poor probability calibration
+Implication: Previously observed Brier scores exceeded the prevalence-only baseline for all three models.
+
+L04: Low LIME local fidelity for LR and XGBoost
+Implication: Their earlier mean local R2 values were approximately 0.333 and 0.345. Interpret these explanations cautiously.
+
+L05: SHAP and LIME use different explanation mechanisms
+Implication: Agreement between the methods does not prove explanation correctness.
+
+L06: Hybrid fusion is a baseline construction
+Implication: Equal-weight normalized fusion has not been shown to outperform SHAP or LIME independently.
+
+L07: Association groups are transitive components
+Implication: Features in one connected component are not necessarily all strongly associated with one another.
+
+L08: Grouped permutation importance is not causal
+Implication: Joint permutation disrupts dependencies and measures model-performance dependence, not causal influence.
+
+L09: Cell45 uses a balanced 30-patient cohort
+Implication: Its agreement rate is descriptive and is not a population-level performance estimate.
+
+L10: Agent execution success is distinct from validation
+Implication: A successful workflow may still have validation warnings.
+
+L11: Numerical consistency is not scientific validity
+Implication: Matching saved values does not establish clinical utility, external generalisability, or explanation faithfulness.
+
+L12: Permutation repetitions are exploratory
+Implication: Variation across a finite number of permutations is not a population confidence interval.
+
+
+FINAL INTERPRETATION
+-------------------------------------------------------------------------------------
+- Numerical evidence is verified only when the observed source value matches the expected value within the stated tolerance.
+- Execution success, agent completion, validation status, and warning count are separate outcomes.
+- CSV/JSON equality is assessed using matching identifiers and shared fields.
+- An empty or whitespace-only CSV is not valid evidence.
+- A successful consistency audit does not establish clinical validity, external generalisability, or explanation faithfulness.

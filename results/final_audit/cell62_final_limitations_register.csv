@@ -1,0 +1,13 @@
+ID,Limitation,Implication
+L01,Cross-sectional self-reported dataset,The model identifies reported history of MI or CHD. It is not a future-event prediction model or a diagnosis.
+L02,Moderate positive-class recall,Previously observed test recall at selected thresholds was approximately 0.52–0.54.
+L03,Poor probability calibration,Previously observed Brier scores exceeded the prevalence-only baseline for all three models.
+L04,Low LIME local fidelity for LR and XGBoost,Their earlier mean local R2 values were approximately 0.333 and 0.345. Interpret these explanations cautiously.
+L05,SHAP and LIME use different explanation mechanisms,Agreement between the methods does not prove explanation correctness.
+L06,Hybrid fusion is a baseline construction,Equal-weight normalized fusion has not been shown to outperform SHAP or LIME independently.
+L07,Association groups are transitive components,Features in one connected component are not necessarily all strongly associated with one another.
+L08,Grouped permutation importance is not causal,"Joint permutation disrupts dependencies and measures model-performance dependence, not causal influence."
+L09,Cell45 uses a balanced 30-patient cohort,Its agreement rate is descriptive and is not a population-level performance estimate.
+L10,Agent execution success is distinct from validation,A successful workflow may still have validation warnings.
+L11,Numerical consistency is not scientific validity,"Matching saved values does not establish clinical utility, external generalisability, or explanation faithfulness."
+L12,Permutation repetitions are exploratory,Variation across a finite number of permutations is not a population confidence interval.

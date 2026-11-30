@@ -1,0 +1,4 @@
+Check,CSV_Count,JSON_Count,Status,Details
+CSV and JSON record counts,30,30,VERIFIED,Record count comparison.
+CSV/JSON unique key comparison,30,30,VERIFIED,CSV key=original_index; JSON key=original_index; unique=True; same key set=True.
+CSV/JSON shared-field comparison,30,30,VERIFIED,17 shared fields compared across 30 matched records.
