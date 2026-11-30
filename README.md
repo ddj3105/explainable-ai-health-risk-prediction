@@ -270,3 +270,10 @@ The framework integrates SHAP and LIME explanations using normalized feature-att
 **LinkedIn:** [Digambar Jadhav](https://www.linkedin.com/in/digambar-jadhav-2085b23a2/)
 
 LinkedIn: https://www.linkedin.com/in/digambar-jadhav-2085b23a2
+
+
+## Documentation
+
+- [System Architecture](docs/architecture.md)
+- [Installation and Execution Guide](docs/installation.md)
+- [Experimental Results](results/README.md)
